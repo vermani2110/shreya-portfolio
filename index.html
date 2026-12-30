@@ -364,8 +364,11 @@ body.notes-on{overflow:hidden}
   .knob{transition:none}
 }
 /* photos: snapshots on the TV, tap to enlarge */
-.mono.face{padding:0;border:4px solid var(--cream);overflow:hidden}
-.mono.face img{width:100%;height:100%;object-fit:cover;display:block}
+.hi{display:grid;grid-template-columns:minmax(0,1fr) clamp(130px,38%,220px);gap:18px;align-items:center;margin-bottom:16px}
+.hi .lede{margin-bottom:0}
+.port{padding:0;border:5px solid var(--cream);border-radius:18px;overflow:hidden;background:var(--cream);box-shadow:7px 7px 0 #d9a8af;aspect-ratio:4/5;transition:transform .2s}
+.port:hover{transform:translateY(-3px)}
+.port img{display:block;width:100%;height:100%;object-fit:cover;border-radius:12px}
 .snaps{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px;margin:6px 0 16px}
 .snap{display:block;padding:5px 5px 0;border:1px solid rgba(46,28,21,.16);border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 8px 18px -10px rgba(46,28,21,.55);text-align:left;transition:transform .2s}
 .snap:nth-child(odd){transform:rotate(-1.4deg)}
@@ -389,7 +392,7 @@ body.notes-on{overflow:hidden}
 .lbar p small{display:block;font-weight:400;font-size:14px;opacity:.8}
 .lbar button{min-width:46px;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:var(--cream);color:var(--ink);font-weight:700}
 #lb button:focus-visible{outline-color:var(--pink)}
-@media(max-width:600px){.snaps{grid-template-columns:repeat(min(var(--n,3),2),minmax(0,1fr))}.snaps[data-snaps=work]{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.snaps[data-snaps=work] .cap{font-size:12px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hi{gap:12px;grid-template-columns:minmax(0,1fr) 44%}.hi .lede{font-size:15px;line-height:1.4}.c1 .big{font-size:24px}.port{border-width:4px;box-shadow:5px 5px 0 #d9a8af}.snaps{grid-template-columns:repeat(min(var(--n,3),2),minmax(0,1fr))}.snaps[data-snaps=work]{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.snaps[data-snaps=work] .cap{font-size:12px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.snap{transition:none}}
 </style>
 </head>
@@ -493,10 +496,10 @@ body.notes-on{overflow:hidden}
           <div class="chs" id="chs">
 
             <section class="ch c1" data-id="about" aria-label="Channel 1, about">
-              <span class="logo">Pilot Episode</span>
-              <button class="mono face" data-pic="about:0" aria-label="Enlarge portrait of Shreya"><img src="media/headshot-face.jpg" alt="Shreya Vermani, smiling, in a dark blazer" width="400" height="400"></button>
+              <div class="hi"><div><span class="logo">Pilot Episode</span>
               <p class="big">Hi, I'm Shreya.</p>
-              <p class="lede">Storyteller by stage, marketer by trade. Heading to the brand side.</p>
+              <p class="lede">Storyteller by stage, marketer by trade. Heading to the brand side.</p></div>
+              <button class="port" data-pic="about:0" aria-label="Enlarge portrait of Shreya"><img src="media/headshot-card.jpg" alt="Shreya Vermani, smiling, arms crossed, in a dark blazer" width="720" height="900"></button></div>
               <div class="tiles">
                 <div class="tile"><b>5</b><span>integrated campaigns</span></div>
                 <div class="tile"><b>200+</b><span>creators managed</span></div>
