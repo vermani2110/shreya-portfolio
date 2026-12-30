@@ -880,7 +880,8 @@ function mark(){
   document.querySelectorAll('.pad [data-n],.grow,.lrow').forEach(b=>{const m=+b.dataset.n===cur;b.classList.toggle('cur',m);if(b.dataset.k==='n')b.setAttribute('aria-pressed',m)});
   knob.style.transform=`rotate(${-135+(cur-1)*270/8}deg)`;
 }
-function setHash(){try{history.replaceState(null,'','#'+CH[cur-1].id)}catch(e){}}
+/* the address stays clean, so every visit and refresh starts with the intro on channel 1 (only #play opens the game) */
+function setHash(){if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function tune(n,opt){
   n=((n-1+CH.length)%CH.length)+1;
   if(!on){power(true,n);return}
@@ -945,7 +946,6 @@ function openNotes(id){
   notes.classList.add('open');document.body.classList.add('notes-on');
   const sec=notes.querySelector(`.nsec[data-id="${id}"]`)||notes.querySelector('.nsec');
   requestAnimationFrame(()=>{notes.scrollTop=0;sec.scrollIntoView({block:'start'})});markTab(sec.dataset.id);
-  try{history.replaceState(null,'','#notes-'+sec.dataset.id)}catch(e){}
 }
 function closeNotes(){notes.classList.remove('open');document.body.classList.remove('notes-on');setHash()}
 $('#notesBtn').addEventListener('click',()=>openNotes(CH[cur-1].id));
@@ -1054,7 +1054,9 @@ addEventListener('keydown',e=>{
 
 function fromHash(){const h=location.hash.slice(1),i=CH.findIndex(c=>c.id===h);return i<0?0:i+1}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('notes-')){openNotes(h.slice(6));return}const n=fromHash();if(n&&n!==cur)tune(n,{noHash:true})});
-cur=fromHash()||1;
+const startHash=location.hash;try{history.scrollRestoration='manual'}catch(e){}
+if(startHash!=='#play')setHash();
+cur=1;
 secs.forEach(s=>s.classList.toggle('on',s.dataset.id===CH[cur-1].id));
 mark();clips();showOsd('CH '+pad2(cur),CH[cur-1].name,3200);
 
@@ -1091,9 +1093,8 @@ function playIntro(){
 $('#skip').addEventListener('click',endIntro);
 $('#replay').addEventListener('click',()=>{if(!reduce)playIntro()});
 document.addEventListener('keydown',e=>{if(!layers[0].hidden){if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();endIntro()}e.stopImmediatePropagation()}},true);
-if(location.hash.startsWith('#notes-'))openNotes(location.hash.slice(7));
-else if(location.hash==='#play'){tune(2,{noHash:true,noAd:true});openGame($('#playBtn'))}
-else if(!reduce&&!location.hash)playIntro();
+if(startHash==='#play'){tune(2,{noHash:true,noAd:true});openGame($('#playBtn'))}
+else if(!reduce)playIntro();
 }
 </script>
 </body>
