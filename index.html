@@ -39,7 +39,7 @@ a{color:inherit}
 .tv{position:relative;padding-bottom:46px}
 .cab{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:20px;padding:22px;border-radius:34px;background:repeating-linear-gradient(92deg,rgba(0,0,0,.07) 0 2px,transparent 2px 9px,rgba(255,255,255,.05) 9px 11px,transparent 11px 17px),linear-gradient(160deg,#85533a,var(--wood) 42%,var(--wood2));box-shadow:inset 0 3px 0 rgba(255,255,255,.22),inset 0 -8px 0 rgba(0,0,0,.18),0 30px 40px -18px rgba(90,50,40,.45)}
 .bezel{position:relative;background:linear-gradient(160deg,#fffaf2,#f1e2cc);border-radius:34px;padding:16px 16px 30px;box-shadow:inset 0 2px 0 #fff,inset 0 -4px 8px rgba(120,80,40,.18),0 2px 0 rgba(0,0,0,.08)}
-.bezel::after{content:'Shreya On Air · colour';position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 13px/1 Bungee,sans-serif;color:#b59a7a}
+.bezel::after{content:'Shreya On Air';position:absolute;left:0;right:0;bottom:8px;text-align:center;font:400 13px/1 Bungee,sans-serif;color:#b59a7a}
 .screen{position:relative;height:clamp(340px,calc(100svh - 300px),580px);border-radius:42px/54px;overflow:hidden;background:#111;box-shadow:0 0 0 5px #2e1c15,0 0 0 9px #e6d2b6}
 .chs{position:absolute;inset:0;filter:saturate(1.08)}
 .ch{position:absolute;inset:0;overflow-y:auto;padding:30px 36px 28px;visibility:hidden;font-size:15.5px;color:var(--ink);scrollbar-width:thin;scrollbar-color:rgba(42,21,48,.35) transparent}
@@ -362,6 +362,34 @@ body.notes-on{overflow:hidden}
   .zap,.wake,.jolt,.roll{animation:none}
   .knob{transition:none}
 }
+/* photos: snapshots on the TV, tap to enlarge */
+.mono.face{padding:0;border:4px solid var(--cream);overflow:hidden}
+.mono.face img{width:100%;height:100%;object-fit:cover;display:block}
+.snaps{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px;margin:6px 0 16px}
+.snap{display:block;padding:5px 5px 0;border:1px solid rgba(46,28,21,.16);border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 8px 18px -10px rgba(46,28,21,.55);text-align:left;transition:transform .2s}
+.snap:nth-child(odd){transform:rotate(-1.4deg)}
+.snap:nth-child(even){transform:rotate(1.2deg)}
+.snap:hover{transform:translateY(-3px)}
+.snap img,.snap video{display:block;width:100%;height:clamp(96px,15vh,132px);object-fit:cover;object-position:var(--pos,50% 50%);border-radius:6px;background:var(--ink)}
+.snap .cap{display:block;font-size:13px;font-weight:700;line-height:1.25;padding:5px 2px 7px}
+.pcard{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:center;grid-column:1/-1}
+.pcard .snap{padding:0;border:0;box-shadow:none;transform:none;background:none}
+.pcard .snap img{height:clamp(120px,19vh,160px);border-radius:10px}
+.pcard .cap{display:none}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:18px 0 4px}
+.gal .snap{transform:none}
+.gal .snap img,.gal .snap video{height:180px}
+#lb{position:fixed;inset:0;z-index:110;display:none;grid-template-rows:minmax(0,1fr) auto;gap:14px;justify-items:center;align-items:center;background:rgba(30,17,12,.93);color:var(--cream);padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#lb.open{display:grid}
+#lbM{display:grid;place-items:center;width:100%;height:100%;min-height:0}
+#lbM img,#lbM video{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:12px;border:6px solid var(--cream);background:var(--cream)}
+.lbar{display:flex;align-items:center;gap:10px;width:min(680px,100%)}
+.lbar p{flex:1;margin:0;text-align:center;font-weight:700}
+.lbar p small{display:block;font-weight:400;font-size:14px;opacity:.8}
+.lbar button{min-width:46px;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:var(--cream);color:var(--ink);font-weight:700}
+#lb button:focus-visible{outline-color:var(--pink)}
+@media(max-width:600px){.snaps{grid-template-columns:repeat(min(var(--n,3),2),minmax(0,1fr))}.snaps[style*="--n:3"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.snaps[style*="--n:3"] .cap{font-size:12px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.snap{transition:none}}
 </style>
 </head>
 <body class="wall">
@@ -451,7 +479,7 @@ body.notes-on{overflow:hidden}
 <header class="top">
   <div>
     <h1>Shreya Vermani</h1>
-    <p>Marketing and brand storyteller · PGP, Masters' Union (YLC)</p>
+    <p>Marketing and brand storyteller</p>
   </div>
   <div class="toplinks"><div class="hint">Pick up the remote, or press <kbd>1</kbd>–<kbd>9</kbd> and <kbd>←</kbd> <kbd>→</kbd></div><button class="notesbtn" id="notesBtn">Episode notes</button></div>
 </header>
@@ -465,7 +493,7 @@ body.notes-on{overflow:hidden}
 
             <section class="ch c1" data-id="about" aria-label="Channel 1, about">
               <span class="logo">Pilot Episode</span>
-              <div class="mono" aria-hidden="true">SV</div>
+              <button class="mono face" data-pic="about:0" aria-label="Enlarge portrait of Shreya"><img src="media/headshot-face.jpg" alt="Shreya Vermani, smiling, in a dark blazer" width="400" height="400"></button>
               <p class="big">Hi, I'm Shreya.</p>
               <p class="lede">Storyteller by stage, marketer by trade. Heading to the brand side.</p>
               <div class="tiles">
@@ -482,6 +510,7 @@ body.notes-on{overflow:hidden}
                 <span class="logo">The Brief Report</span><span class="live">LIVE</span>
                 <div class="l3"><b>Breaking</b><span>Account Executive · Dentsu Creative</span></div>
                 <p class="sub">Feb – Sep 2025 · Gurugram</p>
+                <div class="snaps" data-snaps="work"></div>
                 <div class="tiles">
                   <div class="tile"><b>5</b><span>integrated campaigns</span></div>
                   <div class="tile"><b>~₹1 Cr</b><span>global campaign</span></div>
@@ -496,6 +525,7 @@ body.notes-on{overflow:hidden}
             <section class="ch c3" data-id="internships" aria-label="Channel 3, internships">
               <span class="logo">Reel Life</span>
               <h2>The internship season</h2>
+              <div class="snaps" data-snaps="internships"></div>
               <div class="grid">
                 <article class="card">
                   <span class="tag">Episode 1</span>
@@ -518,6 +548,7 @@ body.notes-on{overflow:hidden}
               <span class="logo">Built Different</span>
               <h2>Live projects</h2>
               <div class="grid">
+                <div class="card pcard"><div data-snaps="projects"></div><div><span class="st s-work">Taste testing</span><h3>Bite Me</h3><p>Our cookie brand, out for sampling.</p></div></div>
                 <div class="card"><span class="st s-rev">₹2 lakh revenue</span><h3>allyourss</h3><p>My dropshipping brand, scaled with ad testing.</p></div>
                 <div class="card"><span class="st s-live">Live app</span><h3>SoleMatch AI</h3><p>AI that matches you to the right shoes.</p><a href="https://solematch.online" target="_blank" rel="noopener">solematch.online ↗</a></div>
                 <div class="card"><span class="st s-pitch">Pitched</span><h3>so.lace</h3><p>Cute heels. No compromises.</p></div>
@@ -555,6 +586,7 @@ body.notes-on{overflow:hidden}
               <h2>Certifications &amp; skills</h2>
               <div class="grid" style="margin-bottom:14px">
                 <div class="card feat"><span class="tag" style="background:var(--coral)">Bestseller</span><h3>IIM Calcutta · Digital Marketing in AI</h3></div>
+                <div class="snaps" data-snaps="skills" style="grid-column:1/-1;margin:0"></div>
                 <div class="card"><h3>Coursera</h3><span class="sub">Digital Marketing · Social Media Marketing</span></div>
               </div>
               <div class="chips"><span>Brand management</span><span>Client servicing</span><span>Campaigns</span><span>Influencer marketing</span><span>Market research</span><span>Creative briefs</span><span>Canva</span><span>Google Analytics</span><span>Meta Ads</span><span>Excel</span><span>AI tools</span></div>
@@ -667,6 +699,7 @@ body.notes-on{overflow:hidden}
       <h4>Pepperfry × Masters' Union · live consulting</h4><p>For the Furniture Experience Index 2026, benchmarked IKEA, Pottery Barn, West Elm and HomeTown across Delhi NCR touchpoints.</p>
       <h4>Learnverse · team project</h4><p>PM 101 final project: an AI homework and remediation app for Indian schools, with Free, Premium and Premium Plus plans and a Maths and Science pilot.</p>
       <h4>360° creator studio · in the works</h4><p>A creative studio space for influencers, sold as curated packages rather than hourly slots.</p>
+      <h4>Bite Me · taste testing</h4><p>A cookie brand I'm building with a team, now in primary market research with interviews and product sampling.</p>
     </div></section>
     <section class="nsec" data-id="impact"><div><div class="k">CH 05</div><h3>The Heart Hour</h3><p class="who">Social impact</p><button class="watch" data-n="5">Watch on TV</button></div><div>
       <h4>Volunteer, Vrikshit Foundation</h4><p>Led and took part in 50+ food distribution drives for underprivileged communities.</p>
@@ -698,6 +731,10 @@ body.notes-on{overflow:hidden}
     </div></section>
   </div>
 </div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div id="lbM"></div>
+  <div class="lbar"><button id="lbP" aria-label="Previous">←</button><p id="lbC" aria-live="polite"></p><button id="lbN" aria-label="Next">→</button><button id="lbX">Close</button></div>
+</div>
 <section class="lineup">
   <div class="in">
     <div>
@@ -721,7 +758,7 @@ const CH=[
  {id:'about',name:'Pilot Episode',show:'Meet Shreya',line:'Who I am, where I studied, where I\'m headed',t:'7:00 pm'},
  {id:'work',name:'The Brief Report',show:'Breaking: Dentsu Creative',line:'Account Executive, Feb–Sep 2025',t:'7:30 pm'},
  {id:'internships',name:'Reel Life',show:'The internship season',line:'Bobble Heads Media (Zomato) and India Today Group',t:'8:00 pm'},
- {id:'projects',name:'Built Different',show:'Live projects',line:'allyourss, SoleMatch AI, so.lace and more',t:'8:30 pm'},
+ {id:'projects',name:'Built Different',show:'Live projects',line:'allyourss, SoleMatch AI, so.lace, Bite Me and more',t:'8:30 pm'},
  {id:'impact',name:'The Heart Hour',show:'Social impact',line:'Vrikshit and Muskurahat Foundations',t:'9:00 pm'},
  {id:'stage',name:'Encore!',show:'Theatre & leadership',line:'Nukkad natak winner, youth parliament, 27+ events',t:'9:30 pm'},
  {id:'skills',name:'Add to Cart',show:'Certifications & skills',line:'IIM Calcutta, Coursera and the toolkit',t:'10:00 pm'},
@@ -848,11 +885,56 @@ chs.addEventListener('click',e=>{const b=e.target.closest('.more');if(b){flash()
 const nObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)markTab(en.target.dataset.id)})},{root:notes,rootMargin:'-30% 0px -60% 0px'});
 notes.querySelectorAll('.nsec').forEach(x=>nObs.observe(x));
 document.addEventListener('keydown',e=>{if(notes.classList.contains('open')){if(e.key==='Escape')closeNotes();e.stopImmediatePropagation()}},true);
+const PICS={
+ about:[{f:'headshot',c:'On air',a:'Shreya Vermani with arms crossed, in a dark blazer and striped shirt',pos:'50% 30%'},
+  {f:'campus-portrait',c:'Between takes',a:'Shreya in a black suit in front of a wall with hanging plants',pos:'50% 45%'}],
+ work:[{f:'carlsberg-miracle',c:'Live the Miracle',d:'Carlsberg × Liverpool FC',a:'Carlsberg and Liverpool FC Live the Miracle leaflet, front and back',pos:'22% 50%'},
+  {f:'carlsberg-elephant',c:'Elephant offer',d:'Carlsberg Elephant gift voucher promotion',a:'Carlsberg Elephant poster: buy 4 cans, get assured gift vouchers',pos:'50% 72%'},
+  {f:'elephant-flags',c:'BTL flags',d:'Carlsberg Elephant hanging flag designs',a:'Three Carlsberg Elephant hanging flag designs'}],
+ internships:[{f:'studio-floor',v:1,c:'Studio floor',d:'India Today and Aaj Tak studios',a:'Pan across the India Today and Aaj Tak studio floor'},
+  {f:'on-set',v:1,c:'On set',d:'Behind the camera during a shoot',a:'Behind the camera during an interview shoot in the studio'},
+  {f:'ishq-interview',c:'Ishq 104.8 FM',d:'On the mic at Ishq 104.8 FM',a:'Shreya being interviewed in front of Ishq 104.8 FM banners',pos:'50% 60%'},
+  {f:'newsroom',c:'The newsroom',d:'India Today Group newsroom',a:'The newsroom, with desks, screens and studio lights',pos:'50% 60%'}],
+ projects:[{f:'cookie-team',c:'Bite Me',d:'Sampling day with the team',a:'Four teammates holding packets of cookies',pos:'50% 47%'}],
+ skills:[{f:'iimc-certificate',c:'Certified',d:'IIM Calcutta',a:'Shreya with her certificate folder and stole at the IIM Calcutta sign',pos:'50% 68%'},
+  {f:'iimc-campus',c:'On campus',d:'IIM Calcutta',a:'Shreya in a black suit at the IIM Calcutta sign',pos:'50% 68%'}]};
+const snap=(id,i,play)=>{const x=PICS[id][i],st=x.pos?` style="--pos:${x.pos}"`:'';
+  return `<button class="snap" data-pic="${id}:${i}"${st} aria-label="${x.v?'Play':'Enlarge'}: ${x.a}">`+(x.v&&play?`<video src="media/${x.f}.mp4" poster="media/${x.f}-s.jpg" muted loop playsinline preload="none"></video>`:`<img src="media/${x.f}-s.jpg" alt="" loading="lazy">`)+`<span class="cap">${x.v?'▶ ':''}${x.c}</span></button>`};
+document.querySelectorAll('[data-snaps]').forEach(el=>{const id=el.dataset.snaps;el.style.setProperty('--n',PICS[id].length);el.innerHTML=PICS[id].map((x,i)=>snap(id,i,true)).join('')});
+Object.keys(PICS).forEach(id=>{document.querySelector(`.nsec[data-id="${id}"]`).lastElementChild.insertAdjacentHTML('beforeend','<div class="gal">'+PICS[id].map((x,i)=>snap(id,i,false)).join('')+'</div>')});
+/* clips on the TV only run while their channel is showing */
+const clips=()=>secs.forEach(s=>s.querySelectorAll('video').forEach(v=>{v.muted=true;if(s.classList.contains('on')&&!reduce)v.play().catch(()=>{});else v.pause()}));
+const cObs=new MutationObserver(clips);secs.forEach(s=>cObs.observe(s,{attributes:true,attributeFilter:['class']}));
+const lb=$('#lb');let lbId='',lbI=0,lbFrom=null;
+function lbShow(i){
+  const L=PICS[lbId];lbI=(i+L.length)%L.length;const x=L[lbI];
+  $('#lbM').innerHTML=x.v?`<video src="media/${x.f}.mp4" poster="media/${x.f}-s.jpg" aria-label="${x.a}" muted loop playsinline controls${reduce?'':' autoplay'}></video>`:`<img src="media/${x.f}.jpg" alt="${x.a}">`;
+  $('#lbC').innerHTML=x.c+`<small>${x.d?x.d+(L.length>1?' · ':''):''}${L.length>1?(lbI+1)+' of '+L.length:''}</small>`;
+  $('#lbP').hidden=$('#lbN').hidden=L.length<2;
+}
+function lbOpen(id,i,from){lbId=id;lbFrom=from;lbShow(i);lb.classList.add('open');$('#lbX').focus()}
+function lbClose(){lb.classList.remove('open');$('#lbM').innerHTML='';if(lbFrom)lbFrom.focus({preventScroll:true})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pic]');if(b){const[id,i]=b.dataset.pic.split(':');lbOpen(id,+i,b)}});
+$('#lbP').addEventListener('click',()=>lbShow(lbI-1));
+$('#lbN').addEventListener('click',()=>lbShow(lbI+1));
+$('#lbX').addEventListener('click',lbClose);
+$('#lbM').addEventListener('click',e=>{if(e.target.id==='lbM')lbClose()});
+let lx=0;lb.addEventListener('touchstart',e=>{lx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-lx;if(Math.abs(d)>60&&PICS[lbId].length>1)lbShow(lbI+(d<0?1:-1))},{passive:true});
+addEventListener('keydown',e=>{
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape'){lbClose();e.preventDefault()}
+  else if(e.key==='ArrowRight')lbShow(lbI+1);
+  else if(e.key==='ArrowLeft')lbShow(lbI-1);
+  else if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not([hidden])')],k=f.indexOf(document.activeElement);f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus();e.preventDefault()}
+  e.stopImmediatePropagation();
+},true);
+
 function fromHash(){const h=location.hash.slice(1),i=CH.findIndex(c=>c.id===h);return i<0?0:i+1}
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('notes-')){openNotes(h.slice(6));return}const n=fromHash();if(n&&n!==cur)tune(n,{noHash:true})});
 cur=fromHash()||1;
 secs.forEach(s=>s.classList.toggle('on',s.dataset.id===CH[cur-1].id));
-mark();showOsd('CH '+pad2(cur),CH[cur-1].name,3200);
+mark();clips();showOsd('CH '+pad2(cur),CH[cur-1].name,3200);
 
 const layers=[$('#introBack'),$('#introFront')],cams=[...document.querySelectorAll('.cam')];let it=[],geo=null;
 const setCls=(c,v)=>layers.forEach(l=>l.classList.toggle(c,v));
