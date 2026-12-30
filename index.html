@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Shreya On Air">
 <meta name="format-detection" content="telephone=no">
 <title>Shreya Vermani</title>
-<meta name="claude:search" content="Personal marketing portfolio and interactive resume styled as a vintage walnut television with a working remote. Flip through nine channels for work experience, internships, projects and certifications, with photos and short clips that enlarge on tap, plus an episode notes page with full details. Pink, retro TV look.">
+<meta name="claude:search" content="Personal marketing portfolio and interactive resume styled as a vintage walnut television with a working remote. Flip through nine channels for work experience, internships, projects and certifications, with photos and short clips that enlarge on tap, plus a short brand manager game, spoof ad breaks and an episode notes page with full details. Pink, retro TV look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=VT323&display=swap" rel="stylesheet">
@@ -394,6 +394,63 @@ body.notes-on{overflow:hidden}
 #lb button:focus-visible{outline-color:var(--pink)}
 @media(max-width:600px){.hi{gap:12px;grid-template-columns:minmax(0,1fr) 44%}.hi .lede{font-size:15px;line-height:1.4}.c1 .big{font-size:24px}.port{border-width:4px;box-shadow:5px 5px 0 #d9a8af}.snaps{grid-template-columns:repeat(min(var(--n,3),2),minmax(0,1fr))}.snaps[data-snaps=work]{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.snaps[data-snaps=work] .cap{font-size:12px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.snap{transition:none}}
+/* ad break: a spoof commercial that cuts in between channels */
+#ad{position:absolute;inset:0;z-index:8;display:none;overflow:hidden;background:var(--abg);color:var(--ink);text-align:center}
+#ad.open{display:block}
+.rays{position:absolute;left:50%;top:50%;width:1600px;height:1600px;margin:-800px 0 0 -800px;background:repeating-conic-gradient(var(--aray) 0 10deg,transparent 10deg 20deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.beat{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;padding:44px 26px 74px;overflow-y:auto}
+.beat p{margin:0;max-width:30ch;font-weight:700;font-size:17px;line-height:1.35}
+.beat strong{display:block;font:400 clamp(27px,4.4vw,48px)/1.04 Bungee,sans-serif;max-width:14ch;text-wrap:balance}
+.beat small{font-size:13px;max-width:44ch;line-height:1.35}
+.b1{background:var(--ink);color:var(--cream)}
+.b1 strong{animation:thud .45s cubic-bezier(.2,1.5,.4,1) both}
+.b1 p{animation:fade .4s ease .9s both}
+@keyframes thud{from{transform:scale(1.7);opacity:0}}
+.prod{position:relative;flex:none;width:clamp(112px,21vh,160px);animation:thud .5s cubic-bezier(.2,1.5,.4,1) both}
+.prod img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 12%;border:5px solid var(--cream);border-radius:50%;box-shadow:0 10px 24px -8px rgba(46,28,21,.6)}
+.prod span{position:absolute;right:-42px;top:-6px;padding:8px 10px;border-radius:10px;background:var(--berry);color:#fff;font:400 15px/1 Bungee,sans-serif;transform:rotate(10deg)}
+.adgo{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--cream);font-weight:700;flex:none}
+.adbar{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.adbar span{padding:5px 11px;border-radius:8px;background:var(--ink);color:var(--cream);font-size:14px;font-weight:700}
+.adbar button{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:var(--cream);color:var(--ink);font-weight:700}
+/* CH 02 game */
+.playcard{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 14px;padding:10px 14px;min-height:58px;border:0;border-radius:14px;background:var(--berry);color:#fff;text-align:left;box-shadow:0 5px 0 #6f313c;transition:transform .08s,box-shadow .08s}
+.playcard:active{transform:translateY(5px);box-shadow:none}
+.playcard svg{flex:none;width:34px;height:34px}
+.playcard b{display:block;font:400 17px/1.15 Bungee,sans-serif}
+.playcard span{font-size:14px}
+#game{position:absolute;inset:0;z-index:8;display:none;overflow-y:auto;background:var(--sky);padding:26px 32px 28px;overscroll-behavior:contain}
+#game.open{display:block}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ghead span{font-weight:700;font-size:14px}
+.gx{min-height:44px;padding:0 14px;border:1px solid rgba(46,28,21,.3);border-radius:999px;background:var(--cream);font-weight:700}
+#game h2{margin:0 0 8px;font:400 clamp(23px,3vw,34px)/1.08 Bungee,sans-serif;text-wrap:balance}
+#game h2:focus{outline:none}
+#game p{margin:0 0 12px;max-width:58ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.facts div{background:#fff;border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.3}
+.facts b{display:block;color:var(--berry)}
+.opts{display:grid;gap:10px}
+.opt{min-height:62px;padding:11px 15px;border:2px solid transparent;border-radius:14px;background:#fff;text-align:left;box-shadow:0 8px 18px -12px rgba(46,28,21,.6)}
+.opt:hover{border-color:var(--berry)}
+.opt b{display:block;font-size:17px;line-height:1.25}
+.opt span{font-size:14.5px}
+.gbtn{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--ink);color:var(--cream);font-weight:700}
+.gbtn.alt{background:var(--cream);color:var(--ink);border:1px solid rgba(46,28,21,.3)}
+.gacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.trp{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.trp>b{flex:none;font:400 clamp(46px,7vw,72px)/1 Bungee,sans-serif;color:var(--berry)}
+.meter{display:flex;gap:4px;margin-top:6px}
+.meter i{width:17px;height:12px;border-radius:3px;background:rgba(46,28,21,.16)}
+.meter i.f{background:var(--berry)}
+.said{display:grid;gap:8px}
+.said div{background:#fff;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.4}
+.mine{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--ink);color:var(--cream)}
+#game .mine p{margin:4px 0 0;font-size:15px}
+.cvask{display:flex;align-items:center;justify-content:center;min-height:50px;margin:12px 0 0;padding:0 18px;border-radius:14px;background:var(--berry);color:#fff;font-weight:700;text-decoration:none}
+@media(max-width:600px){#game{padding:18px 16px 24px}.beat{padding:34px 16px 72px}.facts div{padding:8px;font-size:13px}.prod span{right:-34px}}
+@media(prefers-reduced-motion:reduce){.rays,.b1 strong,.b1 p,.prod{animation:none}}
 </style>
 </head>
 <body class="wall">
@@ -514,6 +571,7 @@ body.notes-on{overflow:hidden}
                 <span class="logo">The Brief Report</span><span class="live">LIVE</span>
                 <div class="l3"><b>Breaking</b><span>Account Executive · Dentsu Creative</span></div>
                 <p class="sub">Feb – Sep 2025 · Gurugram</p>
+                <button class="playcard" id="playBtn"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#fbf6ef"/><path d="M13 9.5v15l12-7.5z" fill="#9a4a56"/></svg><span><b>You're the brand manager</b>One brief, three decisions. Can you launch it?</span></button>
                 <div class="snaps" data-snaps="work"></div>
                 <div class="tiles">
                   <div class="tile"><b>5</b><span>integrated campaigns</span></div>
@@ -604,6 +662,7 @@ body.notes-on{overflow:hidden}
                 <div class="line card"><div><small>Phone</small>+91 8130666173</div><button class="cp" data-copy="+918130666173">Copy</button></div>
                 <div class="line card"><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/shreya-vermani-a50880229/" target="_blank" rel="noopener">shreya-vermani</a></div><button class="cp" data-copy="https://www.linkedin.com/in/shreya-vermani-a50880229/">Copy</button></div>
               </div>
+              <a class="cvask" href="mailto:shreya.vermani2028@mastersunion.org?subject=Could%20you%20send%20me%20your%20resume%3F&amp;body=Hi%20Shreya%2C%0A%0AI%20just%20watched%20your%20portfolio.%20Could%20you%20send%20me%20your%20resume%3F%0A%0A">Ask for my resume</a>
             </section>
 
             <section class="ch c9" data-id="next" aria-label="Channel 9, coming up next">
@@ -627,6 +686,8 @@ body.notes-on{overflow:hidden}
             <p>Pick a show. Press GUIDE again to close.</p>
             <div id="glist"></div>
           </div>
+          <div id="game" role="dialog" aria-label="You're the brand manager, a short game"></div>
+          <div id="ad" role="region" aria-label="Ad break, a spoof commercial"></div>
           <div class="off" aria-hidden="true">Press the red button to switch on</div>
         </div>
       </div>
@@ -758,7 +819,7 @@ body.notes-on{overflow:hidden}
 {
 const CH=[
  {id:'about',name:'Pilot Episode',show:'Meet Shreya',line:'Who I am, where I studied, where I\'m headed',t:'7:00 pm'},
- {id:'work',name:'The Brief Report',show:'Breaking: Dentsu Creative',line:'Account Executive, Feb–Sep 2025',t:'7:30 pm'},
+ {id:'work',name:'The Brief Report',show:'Breaking: Dentsu Creative',line:'Account Executive, Feb–Sep 2025, plus a game: you\'re the brand manager',t:'7:30 pm'},
  {id:'internships',name:'Reel Life',show:'The internship season',line:'Bobble Heads Media (Zomato) and India Today Group',t:'8:00 pm'},
  {id:'projects',name:'Built Different',show:'Live projects',line:'allyourss, SoleMatch AI, so.lace and more',t:'8:30 pm'},
  {id:'impact',name:'The Heart Hour',show:'Social impact',line:'Vrikshit and Muskurahat Foundations',t:'9:00 pm'},
@@ -817,8 +878,8 @@ function setHash(){try{history.replaceState(null,'','#'+CH[cur-1].id)}catch(e){}
 function tune(n,opt){
   n=((n-1+CH.length)%CH.length)+1;
   if(!on){power(true,n);return}
-  guide.classList.remove('open');
-  if(n!==cur){prev=cur;cur=n}
+  guide.classList.remove('open');endAd();closeGame();
+  if(n!==cur){prev=cur;cur=n;if(!(opt&&opt.noAd))adDue()}
   snow(330);hiss(.28);
   if(!reduce){chs.classList.remove('jolt');void chs.offsetWidth;chs.classList.add('jolt')}
   setTimeout(()=>{secs.forEach(s=>s.classList.toggle('on',s.dataset.id===CH[cur-1].id));const s=secs[cur-1];s.scrollTop=0;const b=s.querySelector('.body');if(b)b.scrollTop=0},reduce?0:150);
@@ -827,13 +888,14 @@ function tune(n,opt){
 }
 function power(state,n){
   on=state;
-  if(!on){guide.classList.remove('open');chs.classList.remove('wake');chs.classList.add('zap');setTimeout(()=>tv.classList.add('isoff'),reduce?0:400);return}
+  if(!on){endAd();closeGame();guide.classList.remove('open');chs.classList.remove('wake');chs.classList.add('zap');setTimeout(()=>tv.classList.add('isoff'),reduce?0:400);return}
   tv.classList.remove('isoff');chs.classList.remove('zap');void chs.offsetWidth;chs.classList.add('wake');
   if(n)tune(n);else{showOsd('CH '+pad2(cur),CH[cur-1].name);mark()}
 }
 function setMute(m){muted=m;if(!muted)audio();const b=$('#muteB');b.textContent=muted?'MUTE':'SOUND';b.setAttribute('aria-label',muted?'Sound off':'Sound on')}
 function act(k,n){
   flash();blip();try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
+  if(k==='guide'){endAd();closeGame()}
   if(k==='power')return power(!on);
   if(k==='n')return tune(n);
   if(!on)return;
@@ -864,7 +926,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='g'||k==='G'){press('[data-k=guide]');act('guide')}
   else if(k==='m'||k==='M'){press('[data-k=mute]');act('mute')}
   else if(k==='p'||k==='P'){press('[data-k=power]');act('power')}
-  else if(k==='Escape')guide.classList.remove('open');
+  else if(k==='Escape'){guide.classList.remove('open');endAd();closeGame()}
 });
 let sx=0,sy=0;
 $('#screen').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
@@ -873,6 +935,7 @@ const notes=$('#notes');
 $('#ntabs').innerHTML=CH.map((c,i)=>`<button data-to="${c.id}">${pad2(i+1)} ${c.name}</button>`).join('');
 function markTab(id){document.querySelectorAll('#ntabs button').forEach(b=>b.classList.toggle('cur',b.dataset.to===id))}
 function openNotes(id){
+  endAd();
   notes.classList.add('open');document.body.classList.add('notes-on');
   const sec=notes.querySelector(`.nsec[data-id="${id}"]`)||notes.querySelector('.nsec');
   requestAnimationFrame(()=>{notes.scrollTop=0;sec.scrollIntoView({block:'start'})});markTab(sec.dataset.id);
@@ -904,6 +967,55 @@ const snap=(id,i,play)=>{const x=PICS[id][i],st=x.pos?` style="--pos:${x.pos}"`:
   return `<button class="snap" data-pic="${id}:${i}"${st} aria-label="${x.v?'Play':'Enlarge'}: ${x.a}">`+(x.v&&play?`<video src="media/${x.f}.mp4" poster="media/${x.f}-s.jpg" muted loop playsinline preload="none"></video>`:`<img src="media/${x.f}-s.jpg" alt="" loading="lazy">`)+`<span class="cap">${x.v?'▶ ':''}${x.c}</span></button>`};
 document.querySelectorAll('[data-snaps]').forEach(el=>{const id=el.dataset.snaps;el.style.setProperty('--n',PICS[id].length);el.innerHTML=PICS[id].map((x,i)=>snap(id,i,true)).join('')});
 Object.keys(PICS).forEach(id=>{document.querySelector(`.nsec[data-id="${id}"]`).lastElementChild.insertAdjacentHTML('beforeend','<div class="gal">'+PICS[id].map((x,i)=>snap(id,i,false)).join('')+'</div>')});
+/* ad breaks: every 4th channel change, each spot airs once per visit */
+const ADS=[
+ {bg:'#f1e1c6',ray:'#ecd0a4',q:'Reports running late again?',p:'It happens to the nicest teams.',tag:'New!',h:'Try Shreya.',l:'Now 20–30% faster. No batteries needed.',s:'*Reporting turnaround cut 20–30% at Dentsu Creative, Feb–Sep 2025.',go:2,cta:'See the proof'},
+ {bg:'#d9e8f3',ray:'#bcd6e8',q:'200 creators. 10 cities. One deadline.',p:'Feeling faint? Sit down. Breathe.',tag:'Handled',h:'Shreya. Extra strength.',l:'Fast relief from influencer campaigns.',s:'*Tested on a real Zomato campaign with 200+ creators.',go:3,cta:'See the campaign'},
+ {bg:'#eadde6',ray:'#d6bccf',q:'Are your meetings missing something?',p:'Timing. Drama. A decent punchline.',tag:'1st prize',h:'Shreya, now with theatre.',l:'Side effects may include applause.',s:'*Placed 1st of 30 college teams, Bennett University Nukkad Natak.',go:6,cta:'Take a bow'}];
+const ad=$('#ad');let flips=0,adN=0,adT=[];
+function adDue(){if(++flips%4===0&&adN<ADS.length)adT=[setTimeout(playAd,reduce?0:420)]}
+function playAd(){
+  if(!on||adN>=ADS.length||notes.classList.contains('open')||lb.classList.contains('open'))return;
+  const a=ADS[adN++];let left=reduce?9:8;
+  ad.style.setProperty('--abg',a.bg);ad.style.setProperty('--aray',a.ray);
+  ad.innerHTML=`<div class="rays"></div><div class="beat"><div class="prod"><img src="media/headshot-card.jpg" alt="Shreya, smiling"><span>${a.tag}</span></div><strong>${a.h}</strong><p>${a.l}</p><button class="adgo">${a.cta}</button><small>${a.s}</small></div>${reduce?'':`<div class="beat b1"><strong>${a.q}</strong><p>${a.p}</p></div>`}<div class="adbar"><span>Ad · <b id="adL">${left}</b></span><button id="adX">Skip ad</button></div>`;
+  ad.classList.add('open');osd.classList.add('hide');
+  ad.querySelector('.adgo').addEventListener('click',()=>{flash();if(a.go===cur)endAd();else tune(a.go,{noAd:true})});
+  $('#adX').addEventListener('click',()=>{flash();endAd()});
+  const t=setInterval(()=>{if(--left<=0)endAd();else $('#adL').textContent=left},1000);
+  const c=setTimeout(()=>{const q=ad.querySelector('.b1');if(q)q.remove();const pr=ad.querySelector('.prod');pr.style.animation='none';void pr.offsetWidth;pr.style.animation=''},2400);adT=[t,c];
+}
+function endAd(){adT.forEach(t=>{clearTimeout(t);clearInterval(t)});adT=[];if(!ad.classList.contains('open'))return;ad.classList.remove('open');ad.innerHTML='';snow(220);showOsd('CH '+pad2(cur),CH[cur-1].name)}
+
+/* CH 02 game: a made-up brief, three calls, a verdict */
+const Q=[
+ {q:'Who is it for?',o:[
+  ['College students','On campus, always between two classes',3,'Tight, easy to reach, and they talk. One campus can seed a whole city.'],
+  ['Young professionals','First jobs, long commutes, slow afternoons',2,'A good second wave, but spread across too many offices for eight weeks.'],
+  ['Everyone from 18 to 45','Why leave anyone out?',0,'When a brand talks to everyone, no one thinks it means them.']]},
+ {q:'What is the big idea?',o:[
+  ['The 4 pm reset','Own the slump: one tea, ten minutes, phone down',3,'You own a moment, not a flavour. People can repeat it every day.'],
+  ['A film star sips it','Big face, slow motion, sunset',1,'They will remember the star. The tea is a guest in its own ad.'],
+  ['Flat 50% off','Nobody argues with half price',1,'You get trial, then you get people waiting for the next discount.']]},
+ {q:'Where does the money go?',o:[
+  ['Campus sampling and creators','Let them taste it, then let them post it',3,'A new drink has to be tasted. Creators then carry it past the campus gate.'],
+  ['One TV spot','Prime time, thirty seconds',0,'Most of the budget is gone before anyone has had a sip.'],
+  ['Metro station takeover','Impossible to miss',2,'Great for being seen. Add a sampling counter and it starts to sell.']]}];
+const game=$('#game');let picks=[],gFrom=null;
+const ghead=t=>`<div class="ghead"><span>${t}</span><button class="gx" data-g="close">Leave game</button></div>`;
+function gShow(html){game.innerHTML=html;game.scrollTop=0;const h=game.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}
+function gBrief(){picks=[];gShow(ghead('The brief')+`<h2>Launch Sundowner iced tea</h2><p>It's Monday. A new iced tea lands on your desk, and the founder wants Gen Z in Delhi NCR to try it.</p><div class="facts"><div><b>Budget</b>₹50 lakh</div><div><b>Time</b>8 weeks</div><div><b>Goal</b>First sips, not likes</div></div><button class="gbtn" data-g="go">Take the brief</button><p style="margin-top:14px;font-size:14px">Sundowner is a made-up brand for this game.</p>`)}
+function gAsk(){const i=picks.length;gShow(ghead(`Decision ${i+1} of 3`)+`<h2>${Q[i].q}</h2><div class="opts">${Q[i].o.map((o,j)=>`<button class="opt" data-o="${j}"><b>${o[0]}</b><span>${o[1]}</span></button>`).join('')}</div>`)}
+function gEnd(){
+  const sc=picks.reduce((t,j,i)=>t+Q[i].o[j][2],0),v=sc>=8?['Renewed for season two','The founder is already asking about flavour number two.']:sc>=5?['A solid pilot','It works. One sharper call and it would have been a hit.']:['Cancelled after the pilot','Every good marketer has one of these. Go again.'];
+  gShow(ghead('The ratings are in')+`<div class="trp"><b>${sc}/9</b><div><h2>${v[0]}</h2><div class="meter" aria-hidden="true">${Array.from({length:9},(_,i)=>`<i class="${i<sc?'f':''}"></i>`).join('')}</div></div></div><p>${v[1]}</p><div class="said">${picks.map((j,i)=>`<div><b>${Q[i].o[j][0]}.</b> ${Q[i].o[j][3]}</div>`).join('')}</div><div class="mine"><b>How I'd play it</b><p>Start on campus, own 4 pm, and put the tea in people's hands before putting it on a screen. I've managed 200+ creators across 10 cities and worked on BTL branding for Carlsberg, so that is where I'd spend first.</p></div><div class="gacts"><button class="gbtn" data-g="real">See my real campaigns</button><button class="gbtn alt" data-g="again">Play again</button></div>`)}
+function openGame(from){endAd();gFrom=from||null;game.classList.add('open');osd.classList.add('hide');gBrief()}
+function closeGame(){if(!game.classList.contains('open'))return;game.classList.remove('open');game.innerHTML='';if(gFrom)gFrom.focus({preventScroll:true})}
+$('#playBtn').addEventListener('click',e=>{flash();openGame(e.currentTarget)});
+game.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;blip();
+  if(b.dataset.o){picks.push(+b.dataset.o);picks.length<3?gAsk():gEnd();return}
+  const g=b.dataset.g;if(g==='go')gAsk();else if(g==='again')gBrief();else if(g==='close')closeGame();else if(g==='real'){closeGame();openNotes('work')}});
+
 /* clips on the TV only run while their channel is showing */
 const clips=()=>secs.forEach(s=>s.querySelectorAll('video').forEach(v=>{v.muted=true;if(s.classList.contains('on')&&!reduce)v.play().catch(()=>{});else v.pause()}));
 const cObs=new MutationObserver(clips);secs.forEach(s=>cObs.observe(s,{attributes:true,attributeFilter:['class']}));
@@ -972,6 +1084,7 @@ $('#skip').addEventListener('click',endIntro);
 $('#replay').addEventListener('click',()=>{if(!reduce)playIntro()});
 document.addEventListener('keydown',e=>{if(!layers[0].hidden){if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();endIntro()}e.stopImmediatePropagation()}},true);
 if(location.hash.startsWith('#notes-'))openNotes(location.hash.slice(7));
+else if(location.hash==='#play'){tune(2,{noHash:true,noAd:true});openGame($('#playBtn'))}
 else if(!reduce&&!location.hash)playIntro();
 }
 </script>
