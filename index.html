@@ -448,7 +448,10 @@ body.notes-on{overflow:hidden}
 .said div{background:#fff;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.4}
 .mine{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--ink);color:var(--cream)}
 #game .mine p{margin:4px 0 0;font-size:15px}
-.cvask{display:flex;align-items:center;justify-content:center;min-height:50px;margin:12px 0 0;padding:0 18px;border-radius:14px;background:var(--berry);color:#fff;font-weight:700;text-decoration:none}
+.cvask{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:14px;background:var(--berry);color:#fff;font-weight:700;text-decoration:none}
+.cvrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:12px}
+.cvask.alt{background:var(--cream);color:var(--ink);border:1px solid rgba(46,28,21,.3)}
+.cvask[hidden]{display:none}
 @media(max-width:600px){#game{padding:18px 16px 24px}.beat{padding:34px 16px 72px}.facts div{padding:8px;font-size:13px}.prod span{right:-34px}}
 @media(prefers-reduced-motion:reduce){.rays,.b1 strong,.b1 p,.prod{animation:none}}
 </style>
@@ -662,7 +665,7 @@ body.notes-on{overflow:hidden}
                 <div class="line card"><div><small>Phone</small>+91 8130666173</div><button class="cp" data-copy="+918130666173">Copy</button></div>
                 <div class="line card"><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/shreya-vermani-a50880229/" target="_blank" rel="noopener">shreya-vermani</a></div><button class="cp" data-copy="https://www.linkedin.com/in/shreya-vermani-a50880229/">Copy</button></div>
               </div>
-              <a class="cvask" href="mailto:shreya.vermani2028@mastersunion.org?subject=Could%20you%20send%20me%20your%20resume%3F&amp;body=Hi%20Shreya%2C%0A%0AI%20just%20watched%20your%20portfolio.%20Could%20you%20send%20me%20your%20resume%3F%0A%0A">Ask for my resume</a>
+              <div class="cvrow"><a class="cvask" href="https://shreya-vermani.vercel.app/Shreya_Vermani_Resume.pdf" target="_blank" rel="noopener">View my resume</a><a class="cvask alt" id="cvDl" href="Shreya_Vermani_Resume.pdf" download="Shreya_Vermani_Resume.pdf" hidden>Download PDF</a></div>
             </section>
 
             <section class="ch c9" data-id="next" aria-label="Channel 9, coming up next">
@@ -785,7 +788,7 @@ body.notes-on{overflow:hidden}
     </div></section>
     <section class="nsec" data-id="contact"><div><div class="k">CH 08</div><h3>Operators Standing By</h3><p class="who">Contact</p><button class="watch" data-n="8">Watch on TV</button></div><div>
       <p>Looking for brand-side marketing roles and collaborations, especially building experiences for Gen Z and millennials.</p>
-      <ul><li>Email: shreya.vermani2028@mastersunion.org</li><li>Phone: +91 8130666173</li><li>LinkedIn: <a href="https://www.linkedin.com/in/shreya-vermani-a50880229/" target="_blank" rel="noopener">linkedin.com/in/shreya-vermani-a50880229</a></li></ul>
+      <ul><li>Email: shreya.vermani2028@mastersunion.org</li><li>Phone: +91 8130666173</li><li>LinkedIn: <a href="https://www.linkedin.com/in/shreya-vermani-a50880229/" target="_blank" rel="noopener">linkedin.com/in/shreya-vermani-a50880229</a></li><li>Resume: <a href="https://shreya-vermani.vercel.app/Shreya_Vermani_Resume.pdf" target="_blank" rel="noopener">view the PDF</a></li></ul>
     </div></section>
     <section class="nsec" data-id="next"><div><div class="k">CH 09</div><h3>Coming Up Next</h3><p class="who">What I'm looking for</p><button class="watch" data-n="9">Watch on TV</button></div><div>
       <p>Next season I'm moving to the brand side: building campaigns and curated experiences for Gen Z and millennials, from the brief to the shelf.</p>
@@ -811,7 +814,7 @@ body.notes-on{overflow:hidden}
 <footer>
   <div class="in">
     <span>© 2026 Shreya Vermani · <button id="replay" style="background:none;border:0;padding:0;text-decoration:underline;min-height:44px">Replay intro</button></span>
-    <span>shreya.vermani2028@mastersunion.org · <a href="https://www.linkedin.com/in/shreya-vermani-a50880229/" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span>shreya.vermani2028@mastersunion.org · <a href="https://www.linkedin.com/in/shreya-vermani-a50880229/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://shreya-vermani.vercel.app/Shreya_Vermani_Resume.pdf" target="_blank" rel="noopener">Resume</a></span>
   </div>
 </footer>
 
@@ -825,7 +828,7 @@ const CH=[
  {id:'impact',name:'The Heart Hour',show:'Social impact',line:'Vrikshit and Muskurahat Foundations',t:'9:00 pm'},
  {id:'stage',name:'Encore!',show:'Theatre & leadership',line:'Nukkad natak winner, youth parliament, 27+ events',t:'9:30 pm'},
  {id:'skills',name:'Add to Cart',show:'Certifications & skills',line:'IIM Calcutta, Coursera and the toolkit',t:'10:00 pm'},
- {id:'contact',name:'Operators Standing By',show:'Get in touch',line:'Email, phone and LinkedIn',t:'10:30 pm'},
+ {id:'contact',name:'Operators Standing By',show:'Get in touch',line:'Email, phone, LinkedIn and my resume',t:'10:30 pm'},
  {id:'next',name:'Coming Up Next',show:'Shreya × your brand',line:'The brand-side role I\'m tuning in to',t:'11:00 pm'}];
 const $=s=>document.querySelector(s);
 const pad2=n=>String(n).padStart(2,'0');
@@ -986,6 +989,8 @@ function playAd(){
   const c=setTimeout(()=>{const q=ad.querySelector('.b1');if(q)q.remove();const pr=ad.querySelector('.prod');pr.style.animation='none';void pr.offsetWidth;pr.style.animation=''},2400);adT=[t,c];
 }
 function endAd(){adT.forEach(t=>{clearTimeout(t);clearInterval(t)});adT=[];if(!ad.classList.contains('open'))return;ad.classList.remove('open');ad.innerHTML='';snow(220);showOsd('CH '+pad2(cur),CH[cur-1].name)}
+
+if(/vercel\.app$|^127\./.test(location.hostname))$('#cvDl').hidden=false;
 
 /* CH 02 game: a made-up brief, three calls, a verdict */
 const Q=[
