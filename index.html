@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Shreya On Air">
 <meta name="format-detection" content="telephone=no">
 <title>Shreya Vermani</title>
+<meta name="claude:search" content="Personal marketing portfolio and interactive resume styled as a vintage walnut television with a working remote. Flip through nine channels for work experience, internships, projects and certifications, with photos and short clips that enlarge on tap, plus an episode notes page with full details. Pink, retro TV look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=VT323&display=swap" rel="stylesheet">
@@ -373,7 +374,7 @@ body.notes-on{overflow:hidden}
 .snap img,.snap video{display:block;width:100%;height:clamp(96px,15vh,132px);object-fit:cover;object-position:var(--pos,50% 50%);border-radius:6px;background:var(--ink)}
 .snap .cap{display:block;font-size:13px;font-weight:700;line-height:1.25;padding:5px 2px 7px}
 .pcard{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:center;grid-column:1/-1}
-.pcard .snap{padding:0;border:0;box-shadow:none;transform:none;background:none}
+.pcard .snap{width:100%;padding:0;border:0;box-shadow:none;transform:none;background:none}
 .pcard .snap img{height:clamp(120px,19vh,160px);border-radius:10px}
 .pcard .cap{display:none}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:18px 0 4px}
@@ -388,7 +389,7 @@ body.notes-on{overflow:hidden}
 .lbar p small{display:block;font-weight:400;font-size:14px;opacity:.8}
 .lbar button{min-width:46px;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:var(--cream);color:var(--ink);font-weight:700}
 #lb button:focus-visible{outline-color:var(--pink)}
-@media(max-width:600px){.snaps{grid-template-columns:repeat(min(var(--n,3),2),minmax(0,1fr))}.snaps[style*="--n:3"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.snaps[style*="--n:3"] .cap{font-size:12px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.snaps{grid-template-columns:repeat(min(var(--n,3),2),minmax(0,1fr))}.snaps[data-snaps=work]{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.snaps[data-snaps=work] .cap{font-size:12px}.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.snap{transition:none}}
 </style>
 </head>
